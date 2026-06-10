@@ -1,0 +1,377 @@
+#!/bin/bash
+
+# Build script for 8D Audio Transformer
+# This creates an Xcode project and builds the application
+
+set -e
+
+PROJECT_NAME="8DAudioTransformer"
+APP_NAME="${PROJECT_NAME}.app"
+
+echo "🎧 Building ${PROJECT_NAME}..."
+
+# Check if we're on macOS
+if [[ "$(uname)" != "Darwin" ]]; then
+    echo "⚠️  Warning: This build script is designed for macOS."
+    echo "   You'll need to transfer these files to a Mac and build with Xcode."
+    echo ""
+    echo "Files created:"
+    ls -la
+    exit 0
+fi
+
+# Create Xcode project using xcodebuild
+# Note: For a complete project, you may want to create the .xcodeproj manually in Xcode
+
+echo "Creating Xcode project structure..."
+
+mkdir -p "${PROJECT_NAME}.xcodeproj"
+
+# Create a basic project.pbxproj
+cat > "${PROJECT_NAME}.xcodeproj/project.pbxproj" << 'PBXPROJ'
+// !$*UTF8*$!
+{
+archiveVersion = 1;
+classes = {
+};
+objectVersion = 56;
+objects = {
+
+/* Begin PBXBuildFile section */
+A1000001 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001; };
+A1000002 /* EightDAudioProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000002; };
+A1000003 /* AudioCaptureManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000003; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+A2000001 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+A2000002 /* EightDAudioProcessor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EightDAudioProcessor.swift; sourceTree = "<group>"; };
+A2000003 /* AudioCaptureManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioCaptureManager.swift; sourceTree = "<group>"; };
+A2000004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+A2000005 /* 8DAudioTransformer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "8DAudioTransformer.entitlements"; sourceTree = "<group>"; };
+A3000001 /* 8DAudioTransformer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "8DAudioTransformer.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+A4000001 /* Frameworks */ = {
+isa = PBXFrameworksBuildPhase;
+buildActionMask = 2147483647;
+files = (
+);
+runOnlyForDeploymentPostprocessing = 0;
+};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+A5000001 = {
+isa = PBXGroup;
+children = (
+A5000002 /* 8DAudioTransformer */,
+A5000003 /* Products */,
+);
+sourceTree = "<group>";
+};
+A5000002 /* 8DAudioTransformer */ = {
+isa = PBXGroup;
+children = (
+A2000001 /* main.swift */,
+A2000002 /* EightDAudioProcessor.swift */,
+A2000003 /* AudioCaptureManager.swift */,
+A2000004 /* Info.plist */,
+A2000005 /* 8DAudioTransformer.entitlements */,
+);
+path = "";
+sourceTree = "<group>";
+};
+A5000003 /* Products */ = {
+isa = PBXGroup;
+children = (
+A3000001 /* 8DAudioTransformer.app */,
+);
+name = Products;
+sourceTree = "<group>";
+};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+A6000001 /* 8DAudioTransformer */ = {
+isa = PBXNativeTarget;
+buildConfigurationList = A7000001 /* Build configuration list for PBXNativeTarget "8DAudioTransformer" */;
+buildPhases = (
+A8000001 /* Sources */,
+A4000001 /* Frameworks */,
+A9000001 /* Resources */,
+);
+buildRules = (
+);
+dependencies = (
+);
+name = "8DAudioTransformer";
+productName = "8DAudioTransformer";
+productReference = A3000001 /* 8DAudioTransformer.app */;
+productType = "com.apple.product-type.application";
+};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+AA000001 /* Project object */ = {
+isa = PBXProject;
+attributes = {
+BuildIndependentTargetsInParallel = 1;
+LastSwiftUpdateCheck = 1500;
+LastUpgradeCheck = 1500;
+TargetAttributes = {
+A6000001 = {
+CreatedOnToolsVersion = 15.0;
+};
+};
+};
+buildConfigurationList = AB000001 /* Build configuration list for PBXProject "8DAudioTransformer" */;
+compatibilityVersion = "Xcode 14.0";
+developmentRegion = en;
+hasScannedForEncodings = 0;
+knownRegions = (
+en,
+Base,
+);
+mainGroup = A5000001;
+productRefGroup = A5000003 /* Products */;
+projectDirPath = "";
+projectRoot = "";
+targets = (
+A6000001 /* 8DAudioTransformer */,
+);
+};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+A9000001 /* Resources */ = {
+isa = PBXResourcesBuildPhase;
+buildActionMask = 2147483647;
+files = (
+);
+runOnlyForDeploymentPostprocessing = 0;
+};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+A8000001 /* Sources */ = {
+isa = PBXSourcesBuildPhase;
+buildActionMask = 2147483647;
+files = (
+A1000001 /* main.swift in Sources */,
+A1000002 /* EightDAudioProcessor.swift in Sources */,
+A1000003 /* AudioCaptureManager.swift in Sources */,
+);
+runOnlyForDeploymentPostprocessing = 0;
+};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+AC000001 /* Debug */ = {
+isa = XCBuildConfiguration;
+buildSettings = {
+ALWAYS_SEARCH_USER_PATHS = NO;
+ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+CLANG_ANALYZER_NONNULL = YES;
+CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+CLANG_ENABLE_MODULES = YES;
+CLANG_ENABLE_OBJC_ARC = YES;
+CLANG_ENABLE_OBJC_WEAK = YES;
+CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+CLANG_WARN_BOOL_CONVERSION = YES;
+CLANG_WARN_COMMA = YES;
+CLANG_WARN_CONSTANT_CONVERSION = YES;
+CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+CLANG_WARN_EMPTY_BODY = YES;
+CLANG_WARN_ENUM_CONVERSION = YES;
+CLANG_WARN_INFINITE_RECURSION = YES;
+CLANG_WARN_INT_CONVERSION = YES;
+CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+CLANG_WARN_STRICT_PROTOTYPES = YES;
+CLANG_WARN_SUSPICIOUS_MOVE = YES;
+CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+CLANG_WARN_UNREACHABLE_CODE = YES;
+CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+COPY_PHASE_STRIP = NO;
+DEBUG_INFORMATION_FORMAT = dwarf;
+ENABLE_STRICT_OBJC_MSGSEND = YES;
+ENABLE_TESTABILITY = YES;
+ENABLE_USER_SCRIPT_SANDBOXING = YES;
+GCC_C_LANGUAGE_STANDARD = gnu17;
+GCC_DYNAMIC_NO_PIC = NO;
+GCC_NO_COMMON_BLOCKS = YES;
+GCC_OPTIMIZATION_LEVEL = 0;
+GCC_PREPROCESSOR_DEFINITIONS = (
+"DEBUG=1",
+"$(inherited)",
+);
+GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+GCC_WARN_UNDECLARED_SELECTOR = YES;
+GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+GCC_WARN_UNUSED_FUNCTION = YES;
+GCC_WARN_UNUSED_VARIABLE = YES;
+MACOSX_DEPLOYMENT_TARGET = 12.0;
+MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+MTL_FAST_MATH = YES;
+ONLY_ACTIVE_ARCH = YES;
+SDKROOT = macosx;
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+};
+name = Debug;
+};
+AC000002 /* Release */ = {
+isa = XCBuildConfiguration;
+buildSettings = {
+ALWAYS_SEARCH_USER_PATHS = NO;
+ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+CLANG_ANALYZER_NONNULL = YES;
+CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+CLANG_ENABLE_MODULES = YES;
+CLANG_ENABLE_OBJC_ARC = YES;
+CLANG_ENABLE_OBJC_WEAK = YES;
+CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+CLANG_WARN_BOOL_CONVERSION = YES;
+CLANG_WARN_COMMA = YES;
+CLANG_WARN_CONSTANT_CONVERSION = YES;
+CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+CLANG_WARN_EMPTY_BODY = YES;
+CLANG_WARN_ENUM_CONVERSION = YES;
+CLANG_WARN_INFINITE_RECURSION = YES;
+CLANG_WARN_INT_CONVERSION = YES;
+CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+CLANG_WARN_STRICT_PROTOTYPES = YES;
+CLANG_WARN_SUSPICIOUS_MOVE = YES;
+CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+CLANG_WARN_UNREACHABLE_CODE = YES;
+CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+COPY_PHASE_STRIP = NO;
+DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ENABLE_NS_ASSERTIONS = NO;
+ENABLE_STRICT_OBJC_MSGSEND = YES;
+ENABLE_USER_SCRIPT_SANDBOXING = YES;
+GCC_C_LANGUAGE_STANDARD = gnu17;
+GCC_NO_COMMON_BLOCKS = YES;
+GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+GCC_WARN_UNDECLARED_SELECTOR = YES;
+GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+GCC_WARN_UNUSED_FUNCTION = YES;
+GCC_WARN_UNUSED_VARIABLE = YES;
+MACOSX_DEPLOYMENT_TARGET = 12.0;
+MTL_ENABLE_DEBUG_INFO = NO;
+MTL_FAST_MATH = YES;
+SDKROOT = macosx;
+SWIFT_COMPILATION_MODE = wholemodule;
+};
+name = Release;
+};
+AD000001 /* Debug */ = {
+isa = XCBuildConfiguration;
+buildSettings = {
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+CODE_SIGN_ENTITLEMENTS = "8DAudioTransformer.entitlements";
+CODE_SIGN_STYLE = Automatic;
+COMBINE_HIDPI_IMAGES = YES;
+CURRENT_PROJECT_VERSION = 1;
+DEVELOPMENT_TEAM = "";
+ENABLE_HARDENED_RUNTIME = YES;
+GENERATE_INFOPLIST_FILE = NO;
+INFOPLIST_FILE = Info.plist;
+INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+INFOPLIST_KEY_NSHumanReadableCopyright = "";
+LD_RUNPATH_SEARCH_PATHS = (
+"$(inherited)",
+"@executable_path/../Frameworks",
+);
+MARKETING_VERSION = 1.0;
+PRODUCT_BUNDLE_IDENTIFIER = com.8daudiotransformer.app;
+PRODUCT_NAME = "$(TARGET_NAME)";
+SWIFT_EMIT_LOC_STRINGS = YES;
+SWIFT_VERSION = 5.0;
+};
+name = Debug;
+};
+AD000002 /* Release */ = {
+isa = XCBuildConfiguration;
+buildSettings = {
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+CODE_SIGN_ENTITLEMENTS = "8DAudioTransformer.entitlements";
+CODE_SIGN_STYLE = Automatic;
+COMBINE_HIDPI_IMAGES = YES;
+CURRENT_PROJECT_VERSION = 1;
+DEVELOPMENT_TEAM = "";
+ENABLE_HARDENED_RUNTIME = YES;
+GENERATE_INFOPLIST_FILE = NO;
+INFOPLIST_FILE = Info.plist;
+INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+INFOPLIST_KEY_NSHumanReadableCopyright = "";
+LD_RUNPATH_SEARCH_PATHS = (
+"$(inherited)",
+"@executable_path/../Frameworks",
+);
+MARKETING_VERSION = 1.0;
+PRODUCT_BUNDLE_IDENTIFIER = com.8daudiotransformer.app;
+PRODUCT_NAME = "$(TARGET_NAME)";
+SWIFT_EMIT_LOC_STRINGS = YES;
+SWIFT_VERSION = 5.0;
+};
+name = Release;
+};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+A7000001 /* Build configuration list for PBXNativeTarget "8DAudioTransformer" */ = {
+isa = XCConfigurationList;
+buildConfigurations = (
+AD000001 /* Debug */,
+AD000002 /* Release */,
+);
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = Release;
+};
+AB000001 /* Build configuration list for PBXProject "8DAudioTransformer" */ = {
+isa = XCConfigurationList;
+buildConfigurations = (
+AC000001 /* Debug */,
+AC000002 /* Release */,
+);
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = Release;
+};
+/* End XCConfigurationList section */
+};
+rootObject = AA000001 /* Project object */;
+}
+PBXPROJ
+
+echo "✅ Xcode project created!"
+echo ""
+echo "Next steps:"
+echo "1. Open ${PROJECT_NAME}.xcodeproj in Xcode"
+echo "2. Select your development team in Signing & Capabilities"
+echo "3. Build and run (⌘R)"
+echo ""
+echo "Or build from command line:"
+echo "  xcodebuild -project ${PROJECT_NAME}.xcodeproj -scheme ${PROJECT_NAME} -configuration Release build"
+
